@@ -17,4 +17,7 @@ Frontend UI: http://localhost:8080
 
 API Gateway: http://localhost:8000/api/contacts
 
-Stop with docker-compose down
+Stop with 
+```bash
+docker-compose down
+```
