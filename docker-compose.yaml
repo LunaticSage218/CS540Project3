@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  contact-core:
+    build: ./contact-core
+    ports:
+      - "5001:5001"
+    volumes:
+      - core-data:/data
+    networks:
+      - app-net
+
+  address-service:
+    build: ./address-service
+    ports:
+      - "5002:5002"
+    volumes:
+      - address-data:/data
+    networks:
+      - app-net
+
+  group-service:
+    build: ./group-service
+    ports:
+      - "5003:5003"
+    volumes:
+      - group-data:/data
+    networks:
+      - app-net
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8000:5000"
+    depends_on:
+      - contact-core
+      - address-service
+      - group-service
+    networks:
+      - app-net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
+
+volumes:
+  core-data:
+  address-data:
+  group-data:
